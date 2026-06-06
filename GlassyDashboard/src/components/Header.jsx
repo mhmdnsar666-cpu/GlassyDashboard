@@ -14,17 +14,26 @@ function Header() {
           <BarChart3 className="w-8 h-8 text-white" />
           <h1 className="text-2xl font-bold text-white">GlassyDashboard</h1>
         </div>
-        <nav className="flex items-center gap-6">
-          <a href="#" className="text-white/80 hover:text-white transition-colors">
-            Dashboard
-          </a>
-          <a href="#" className="text-white/80 hover:text-white transition-colors">
-            Analytics
-          </a>
-          <a href="#" className="text-white/80 hover:text-white transition-colors">
-            Settings
-          </a>
-        </nav>
+       <nav className="flex items-center gap-6">
+  <button 
+    onClick={() => onNavigate('dashboard')} 
+    className="text-white/80 hover:text-white transition"
+  >
+    Dashboard
+  </button>
+  <button 
+    onClick={() => onNavigate('analytics')} 
+    className="text-white/80 hover:text-white transition"
+  >
+    Analytics
+  </button>
+  <button 
+    onClick={() => onNavigate('settings')} 
+    className="text-white/80 hover:text-white transition"
+  >
+    Settings
+  </button>
+</nav>
       </div>
     </motion.header>
   )

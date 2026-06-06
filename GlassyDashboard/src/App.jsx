@@ -1,20 +1,23 @@
-import { DataProvider } from './context/DataContext'
-import Header from './components/Header'
-import FileUpload from './components/FileUpload'
-import Dashboard from './components/Dashboard'
+import { useState } from 'react';
+import Header from './components/Header';
+import Dashboard from './components/Dashboard';
+import Analytics from './components/Analytics';
+import Settings from './components/Settings';
 
 function App() {
+  const [currentPage, setCurrentPage] = useState('dashboard');
+
   return (
-    <DataProvider>
-      <div className="min-h-screen">
-        <Header />
-        <main className="container mx-auto px-4 py-8 space-y-8">
-          <FileUpload />
-          <Dashboard />
-        </main>
-      </div>
-    </DataProvider>
-  )
+    <div className="min-h-screen bg-gray-900">
+      <Header onNavigate={setCurrentPage} />
+
+      <main className="p-6">
+        {currentPage === 'dashboard' && <Dashboard />}
+        {currentPage === 'analytics' && <Analytics />}
+        {currentPage === 'settings' && <Settings />}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
