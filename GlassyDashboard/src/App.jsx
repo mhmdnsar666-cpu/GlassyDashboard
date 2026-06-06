@@ -8,10 +8,12 @@ function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-gray-900 text-white">
+      {/* تمرير دالة تغيير الصفحة للمكون */}
       <Header onNavigate={setCurrentPage} />
 
       <main className="p-6">
+        {/* عرض المكون بناءً على الصفحة المختارة */}
         {currentPage === 'dashboard' && <Dashboard />}
         {currentPage === 'analytics' && <Analytics />}
         {currentPage === 'settings' && <Settings />}
